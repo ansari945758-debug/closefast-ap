@@ -48,3 +48,32 @@ Python-first. See `app.py` for the initial invoice workflow core (validation, du
 
 ## Status
 Private MVP repository under the Give and Take Bazaar GitHub account. Niche selected with AppDaddy Niche Finder: AP / Invoice / Finance-Operations Automation.
+
+
+## Live demo, licensing, privacy and tests
+
+### Live demo
+
+The browser tool is `index.html` + `app.js` in this repository root. GitHub Pages is not live for this private repository on the current plan (Settings > Pages says to upgrade or make the repository public), so there is no public live-demo URL yet. The repository has deliberately not been made public. Once Pages is enabled (public repository or a paid plan that allows Pages for private repositories), deploy from branch `main`, folder `/ (root)`.
+
+### Demo vs Pro license
+
+- **Demo (no license key):** up to 5 invoices; accounting export is not available.
+- **Pro / Team (valid license key):** no 5-invoice demo limit, and QuickBooks/Xero CSV export is enabled. Keys use the format `CFAP-PRO-YYYYMM-SERIAL-CHECKSUM` and are checked client-side in `app.js` (backend verification is a later, paid phase).
+
+### Accounting export — CSV only, no live sync
+
+QuickBooks and Xero support is **CSV export only** (approved invoices exported in a QuickBooks- or Xero-shaped CSV for import). There is no live QuickBooks/Xero sync or API integration in this tool.
+
+### Privacy — no backend
+
+The browser tool has no backend: invoice data stays in your browser and is not sent to a server by `index.html`/`app.js`.
+
+### How to run tests
+
+```bash
+python -m unittest discover -v
+node test_app_js.js
+```
+
+CI (`.github/workflows/ci.yml`) runs both on every push: Python 3.12 unit tests and Node 20 JS tests.
