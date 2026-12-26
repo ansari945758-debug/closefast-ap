@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloseFast AP — Accounts Payable Invoice Automation | Duplicate Invoice Detection</title>
+<meta name="description" content="CloseFast AP catches duplicate and incomplete vendor invoices before payment and routes approvals by amount. Join early access for AP automation.">
+<meta property="og:title" content="CloseFast AP — Stop duplicate payments before they happen">
+<meta property="og:description" content="Duplicate invoice? Caught before payment. Invoice validation, duplicate detection and approval routing for finance teams.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CloseFast AP","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Accounts payable automation that validates vendor invoices, flags possible duplicates and routes approvals by amount.","offers":{"@type":"Offer","price":"249","priceCurrency":"USD","description":"Early access founding plan, per month, confirmed before payment"}}
+</script>
+<style>
+:root{--navy:#050b24;--panel:#0b1533;--cyan:#19c8ff;--blue:#2563ff;--mag:#e93fd8;--silver:#e8edf7;--muted:#9fb0d0;--green:#22e58a;--red:#ff5d7a;--amber:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#3b1160,transparent),radial-gradient(800px 500px at -10% 0,#063a6b,transparent),var(--navy);color:var(--silver)}
+a{color:var(--cyan)}header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+.logo{font-size:28px;font-weight:900}.logo span{background:linear-gradient(90deg,var(--cyan),var(--mag));-webkit-background-clip:text;color:transparent}
+.badge{border:1px solid #35508f;border-radius:999px;padding:7px 14px;color:var(--muted);font-size:13px}
+.hero{padding:30px 5vw 10px;max-width:1200px;margin:auto}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:10px 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--mag));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:18px;max-width:760px;line-height:1.6}
+.cta{display:inline-block;margin:18px 10px 0 0;padding:14px 26px;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--mag));color:#fff;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.cta.ghost{background:transparent;border:1px solid #35508f;color:var(--silver)}
+main{max-width:1200px;margin:auto;padding:24px 5vw 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0}
+.card{background:linear-gradient(180deg,#101c42,#0a1230);border:1px solid #23376e;border-radius:18px;padding:18px}
+.card b{font-size:30px;display:block}.card small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+label{display:block;color:var(--muted);font-size:13px;margin:14px 0 6px}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #2b447e;background:#07102a;color:var(--silver);font-size:16px}
+button.act{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--cyan),var(--blue));color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid #1d2c58;text-align:left;vertical-align:top}
+.pill{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pending_approval{background:#123a6b;color:#8fd8ff}.needs_review{background:#4a2b06;color:var(--amber)}.approved{background:#063d27;color:var(--green)}.rejected{background:#471222;color:var(--red)}
+.rowbtn{padding:7px 12px;border-radius:9px;border:1px solid #35508f;background:#0d1a3f;color:var(--silver);cursor:pointer;margin-right:6px}
+.msg{margin-top:14px;padding:13px;border-radius:12px;display:none;line-height:1.5}.msg.ok{display:block;background:#063d27}.msg.warn{display:block;background:#4a2b06}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input,.tools select{width:auto;flex:1;min-width:160px}
+.faq{margin-top:34px}.faq details{background:var(--panel);border:1px solid #23376e;border-radius:14px;padding:16px;margin:10px 0}.faq p{color:var(--muted);line-height:1.6}
+footer{padding:26px 5vw;color:var(--muted);border-top:1px solid #1d2c58}
+</style>
+</head>
+<body>
+<header><div class="logo">CloseFast <span>AP</span></div><div class="badge">Early Access · AI 10X BUSINESS</div></header>
+<section class="hero">
+<h1>Duplicate invoice?<br><em>Caught before payment.</em></h1>
+<p class="sub">CloseFast AP validates vendor invoices, flags possible duplicates and missing fields, and routes every invoice to the right approver — finance manager under $5,000, controller at $5,000+. Try the live demo below, no sign-up.</p>
+<a class="cta" href="#demo">Try the live demo</a>
+<a class="cta ghost" href="https://wa.me/919569048004?text=CloseFast%20AP%20early%20access%20chahiye" target="_blank" rel="noopener">Join Early Access on WhatsApp</a>
+</section>
+<main id="demo">
+<div class="stats" id="stats"></div>
+<div class="grid">
+<section class="card">
+<h2>License</h2>
+<p id="planStatus" style="color:var(--muted);line-height:1.6">Demo plan: 5 invoices, no accounting export. Enter your subscription license key to unlock Pro.</p>
+<label>License key</label><input id="licenseKey" placeholder="CFAP-PRO-202712-XXXXXX-XXXXXXXX">
+<button class="act" id="licenseBtn" style="background:#16265a">Activate license</button>
+<h2 style="margin-top:26px">Add vendor invoice</h2>
+<label>Vendor name</label><input id="vendor" placeholder="e.g. Acme Supplies">
+<label>Invoice number</label><input id="invoice_number" placeholder="e.g. INV-2481">
+<label>Amount (USD)</label><input id="amount" type="number" min="0" step="0.01" placeholder="e.g. 4160">
+<label>Due date</label><input id="due_date" type="date">
+<button class="act" id="addBtn">Check invoice</button>
+<button class="act" id="sampleBtn" style="background:#16265a">Load sample invoices</button>
+<label>Or paste invoice text (auto-fill)</label>
+<textarea id="pasteText" rows="5" style="width:100%;padding:13px;border-radius:12px;border:1px solid #2b447e;background:#07102a;color:var(--silver)" placeholder="Vendor: Acme Supplies&#10;Invoice No: INV-2481&#10;Amount Due: $4,160.00&#10;Due Date: 2027-01-18"></textarea>
+<button class="act" id="extractBtn" style="background:#16265a">Auto-fill from text</button>
+<label>Or import invoices CSV</label>
+<input id="csvFile" type="file" accept=".csv">
+<div class="msg" id="msg"></div>
+<p style="color:var(--muted);line-height:1.6;font-size:14px">Tip: add the same vendor + invoice number + amount twice — the second one will be flagged as a possible duplicate and held for review.</p>
+</section>
+<section class="card">
+<h2>Payables queue</h2>
+<div class="tools">
+<input id="search" placeholder="Search vendor or invoice number">
+<select id="filter"><option value="">All statuses</option><option value="pending_approval">Pending approval</option><option value="needs_review">Needs review</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+<button class="rowbtn" id="csvBtn">Export CSV</button>
+<button class="rowbtn" id="qbBtn">QuickBooks CSV</button>
+<button class="rowbtn" id="xeroBtn">Xero CSV</button>
+<button class="rowbtn" id="clearBtn">Clear all</button>
+</div>
+<div style="overflow-x:auto"><table><thead><tr><th>Vendor</th><th>Invoice</th><th>Amount</th><th>Due</th><th>Status</th><th>Approver / Issues</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="empty" style="color:var(--muted)">No invoices yet. Add one or load samples.</p>
+</section>
+</div>
+<section class="faq">
+<h2>Questions, answered</h2>
+<details><summary>What is CloseFast AP?</summary><p>An accounts payable automation tool in early access. It validates vendor invoices, flags possible duplicates and missing fields, and routes each invoice to the right approver based on amount.</p></details>
+<details><summary>Who is it for?</summary><p>Finance teams and small businesses that receive vendor invoices and want to stop duplicate payments and manual approval chasing.</p></details>
+<details><summary>What works today?</summary><p>Invoice validation, duplicate detection, amount-based approval routing and approve/reject — verified by automated tests. It runs fully in your browser — no server, no account, and your invoice data never leaves your computer. Updates arrive as a new version file.</p></details>
+<details><summary>How do I join early access?</summary><p>Message us on WhatsApp with “CloseFast AP early access”. Founding pricing is confirmed with you before any payment — nothing is charged today.</p></details>
+</section>
+</main>
+<footer>CloseFast AP · Early Access · AI 10X BUSINESS · No server. No account. Your invoice data stays in your browser.</footer>
+<script src="app.js"></script>
+<script>
+const KEY="closefast-ap-invoices-v1";
+let list=[]; try{list=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){list=[]}
+let license=CloseFast.validateLicenseKey(localStorage.getItem("closefast-ap-license")||"");
+function planRender(){$("planStatus").textContent=license.valid?("Pro plan active until "+license.expires.slice(0,4)+"-"+license.expires.slice(4)+". Unlimited invoices and accounting export unlocked."):("Demo plan: 5 invoices, no accounting export. Enter your subscription license key to unlock Pro.");}
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+function save(){localStorage.setItem(KEY,JSON.stringify(list))}
+function render(){
+  const s=CloseFast.stats(list);
+  $("stats").innerHTML=[["Total invoices",s.total],["Pending approval",s.pending+" · "+money(s.pendingAmount)],["Needs review",s.needsReview],["Duplicates blocked",s.duplicates+" · "+money(s.duplicateAmountBlocked)],["Approved",s.approved+" · "+money(s.approvedAmount)]]
+    .map(x=>`<div class="card"><b>${x[1]}</b><small>${x[0]}</small></div>`).join("");
+  const q=$("search").value.toLowerCase(), f=$("filter").value;
+  const rows=list.map((inv,i)=>({inv,i})).filter(({inv})=>(!f||inv.status===f)&&(!q||(inv.vendor+" "+inv.invoice_number).toLowerCase().includes(q)));
+  $("empty").style.display=rows.length?"none":"block";
+  $("rows").innerHTML=rows.map(({inv,i})=>`<tr><td>${esc(inv.vendor)}</td><td>${esc(inv.invoice_number)}</td><td>${money(inv.amount)}</td><td>${esc(inv.due_date)}</td>
+    <td><span class="pill ${inv.status}">${inv.status.replace("_"," ")}</span></td>
+    <td>${inv.status==="pending_approval"?esc(inv.approver):esc((inv.issues||[]).join(", ")||"—")}</td>
+    <td>${inv.status==="pending_approval"?`<button class="rowbtn" onclick="act(${i},'approve')">Approve</button><button class="rowbtn" onclick="act(${i},'reject')">Reject</button>`:""}</td></tr>`).join("");
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function show(text,ok){const m=$("msg");m.textContent=text;m.className="msg "+(ok?"ok":"warn")}
+window.act=(i,kind)=>{list[i]=kind==="approve"?CloseFast.approve(list[i]):CloseFast.reject(list[i]);save();render()};
+$("licenseBtn").onclick=()=>{const r=CloseFast.validateLicenseKey($("licenseKey").value);
+  if(r.valid){license=r;localStorage.setItem("closefast-ap-license",$("licenseKey").value.trim().toUpperCase());planRender();show("License activated. Pro plan unlocked.",true);}
+  else show(r.reason+". Check the key or join early access on WhatsApp.",false);};
+$("addBtn").onclick=()=>{
+  if(!CloseFast.canAddInvoice(list,license)){show("Demo limit reached (5 invoices). Enter a license key to unlock Pro, or join early access on WhatsApp.",false);return;}
+  const inv={vendor:$("vendor").value,invoice_number:$("invoice_number").value,amount:$("amount").value,due_date:$("due_date").value};
+  const r=CloseFast.processInvoice(inv,list); list.unshift(r); save(); render();
+  if(r.status==="pending_approval") show(`Invoice accepted and routed to ${r.approver} for approval.`,true);
+  else show("Held for review: "+r.issues.join(", ")+". Payment is not approved.",false);
+};
+$("sampleBtn").onclick=()=>{
+  const samples=[{vendor:"Acme Supplies",invoice_number:"INV-2481",amount:4160,due_date:"2027-01-18"},
+    {vendor:"Acme Supplies",invoice_number:"INV-2481",amount:4160,due_date:"2027-01-18"},
+    {vendor:"CloudHost Ltd",invoice_number:"CH-991",amount:12480,due_date:"2027-01-25"},
+    {vendor:"",invoice_number:"INV-77",amount:850,due_date:""}];
+  samples.forEach(s=>list.unshift(CloseFast.processInvoice(s,list))); save(); render();
+  show("Samples loaded: one duplicate and one incomplete invoice were held for review.",true);
+};
+$("csvBtn").onclick=()=>{
+  const blob=new Blob([CloseFast.toCSV(list)],{type:"text/csv"});const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="closefast-ap-invoices.csv";a.click();URL.revokeObjectURL(a.href);
+};
+$("clearBtn").onclick=()=>{list=[];save();render();show("All demo invoices cleared.",true)};
+$("extractBtn").onclick=()=>{const r=CloseFast.extractFromText($("pasteText").value);
+  $("vendor").value=r.vendor;$("invoice_number").value=r.invoice_number;$("amount").value=r.amount;$("due_date").value=r.due_date;
+  show(r.vendor||r.invoice_number?"Auto-filled from text. Check the fields, then press Check invoice.":"Could not read that text. Fill the fields manually.",!!(r.vendor||r.invoice_number));};
+$("csvFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{const rows=CloseFast.parseCSV(rd.result);rows.forEach(r=>list.unshift(CloseFast.processInvoice(r,list)));save();render();
+    show(rows.length+" invoices imported and checked. Duplicates and incomplete ones are held for review.",true);};
+  rd.readAsText(f);};
+function download(name,text){const b=new Blob([text],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$("qbBtn").onclick=()=>{if(!CloseFast.canExport(license)){show("Accounting export is a Pro feature. Enter your license key first.",false);return;}download("closefast-ap-quickbooks.csv",CloseFast.accountingCSV(list,"quickbooks"))};
+$("xeroBtn").onclick=()=>{if(!CloseFast.canExport(license)){show("Accounting export is a Pro feature. Enter your license key first.",false);return;}download("closefast-ap-xero.csv",CloseFast.accountingCSV(list,"xero"))};
+$("search").oninput=render;$("filter").onchange=render;
+planRender();render();
+</script>
+</body>
+</html>
