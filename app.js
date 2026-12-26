@@ -117,3 +117,8 @@ const DEMO_INVOICE_LIMIT=5;
 function canAddInvoice(list,license){ return license&&license.valid ? true : list.length<DEMO_INVOICE_LIMIT; }
 function canExport(license){ return !!(license&&license.valid); }
 Object.assign(api,{makeLicenseKey,validateLicenseKey,canAddInvoice,canExport,DEMO_INVOICE_LIMIT});
+
+/* Backup / restore (customer data safety, no server) */
+function backupJSON(list){return JSON.stringify({tool:"CloseFast AP",version:1,exported_at:new Date().toISOString(),invoices:list},null,2);}
+function restoreJSON(text){const d=JSON.parse(text);if(!d||!Array.isArray(d.invoices))throw new Error("Invalid CloseFast AP backup file");return d.invoices;}
+Object.assign(api,{backupJSON,restoreJSON});

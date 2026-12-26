@@ -80,6 +80,8 @@ footer{padding:26px 5vw;color:var(--muted);border-top:1px solid #1d2c58}
 <button class="rowbtn" id="csvBtn">Export CSV</button>
 <button class="rowbtn" id="qbBtn">QuickBooks CSV</button>
 <button class="rowbtn" id="xeroBtn">Xero CSV</button>
+<button class="rowbtn" id="backupBtn">Backup</button>
+<label class="rowbtn" style="cursor:pointer">Restore<input id="restoreFile" type="file" accept=".json" style="display:none"></label>
 <button class="rowbtn" id="clearBtn">Clear all</button>
 </div>
 <div style="overflow-x:auto"><table><thead><tr><th>Vendor</th><th>Invoice</th><th>Amount</th><th>Due</th><th>Status</th><th>Approver / Issues</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -106,7 +108,7 @@ const money=n=>"$"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:
 function save(){localStorage.setItem(KEY,JSON.stringify(list))}
 function render(){
   const s=CloseFast.stats(list);
-  $("stats").innerHTML=[["Total invoices",s.total],["Pending approval",s.pending+" · "+money(s.pendingAmount)],["Needs review",s.needsReview],["Duplicates blocked",s.duplicates+" · "+money(s.duplicateAmountBlocked)],["Approved",s.approved+" · "+money(s.approvedAmount)]]
+  $("stats").innerHTML=[["Total invoices",s.total],["Pending approval",s.pending+" · "+money(s.pendingAmount)],["Needs review",s.needsReview],["Duplicates blocked",s.duplicates+" · "+money(s.duplicateAmountBlocked)],["Approved",s.approved+" · "+money(s.approvedAmount)],["Overdue",CloseFast.overdue(list).length]]
     .map(x=>`<div class="card"><b>${x[1]}</b><small>${x[0]}</small></div>`).join("");
   const q=$("search").value.toLowerCase(), f=$("filter").value;
   const rows=list.map((inv,i)=>({inv,i})).filter(({inv})=>(!f||inv.status===f)&&(!q||(inv.vendor+" "+inv.invoice_number).toLowerCase().includes(q)));
@@ -134,7 +136,7 @@ $("sampleBtn").onclick=()=>{
     {vendor:"Acme Supplies",invoice_number:"INV-2481",amount:4160,due_date:"2027-01-18"},
     {vendor:"CloudHost Ltd",invoice_number:"CH-991",amount:12480,due_date:"2027-01-25"},
     {vendor:"",invoice_number:"INV-77",amount:850,due_date:""}];
-  samples.forEach(s=>list.unshift(CloseFast.processInvoice(s,list))); save(); render();
+  samples.forEach(s=>{if(CloseFast.canAddInvoice(list,license))list.unshift(CloseFast.processInvoice(s,list));}); save(); render();
   show("Samples loaded: one duplicate and one incomplete invoice were held for review.",true);
 };
 $("csvBtn").onclick=()=>{
@@ -146,12 +148,17 @@ $("extractBtn").onclick=()=>{const r=CloseFast.extractFromText($("pasteText").va
   $("vendor").value=r.vendor;$("invoice_number").value=r.invoice_number;$("amount").value=r.amount;$("due_date").value=r.due_date;
   show(r.vendor||r.invoice_number?"Auto-filled from text. Check the fields, then press Check invoice.":"Could not read that text. Fill the fields manually.",!!(r.vendor||r.invoice_number));};
 $("csvFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
-  rd.onload=()=>{const rows=CloseFast.parseCSV(rd.result);rows.forEach(r=>list.unshift(CloseFast.processInvoice(r,list)));save();render();
-    show(rows.length+" invoices imported and checked. Duplicates and incomplete ones are held for review.",true);};
+  rd.onload=()=>{const rows=CloseFast.parseCSV(rd.result);let added=0;rows.forEach(r=>{if(CloseFast.canAddInvoice(list,license)){list.unshift(CloseFast.processInvoice(r,list));added++;}});save();render();
+    show(added+" of "+rows.length+" invoices imported and checked."+(added<rows.length?" Demo limit reached — license key unlocks unlimited.":" Duplicates and incomplete ones are held for review."),added===rows.length);};
   rd.readAsText(f);};
 function download(name,text){const b=new Blob([text],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 $("qbBtn").onclick=()=>{if(!CloseFast.canExport(license)){show("Accounting export is a Pro feature. Enter your license key first.",false);return;}download("closefast-ap-quickbooks.csv",CloseFast.accountingCSV(list,"quickbooks"))};
 $("xeroBtn").onclick=()=>{if(!CloseFast.canExport(license)){show("Accounting export is a Pro feature. Enter your license key first.",false);return;}download("closefast-ap-xero.csv",CloseFast.accountingCSV(list,"xero"))};
+$("backupBtn").onclick=()=>download("closefast-ap-backup.json",CloseFast.backupJSON(list));
+$("restoreFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{try{list=CloseFast.restoreJSON(rd.result);save();render();show("Backup restored: "+list.length+" invoices.",true);}
+    catch(err){show("Restore failed: "+err.message,false);}};
+  rd.readAsText(f);};
 $("search").oninput=render;$("filter").onchange=render;
 planRender();render();
 </script>

@@ -30,3 +30,7 @@ t("license key garbage rejected",()=>assert.equal(C.validateLicenseKey("hello","
 t("demo limit 5 invoices",()=>{assert.equal(C.canAddInvoice([1,2,3,4],{valid:false}),true);assert.equal(C.canAddInvoice([1,2,3,4,5],{valid:false}),false);assert.equal(C.canAddInvoice([1,2,3,4,5],{valid:true}),true);});
 t("export only with license",()=>{assert.equal(C.canExport({valid:false}),false);assert.equal(C.canExport({valid:true}),true);});
 console.log("license tests passed, total now",n);
+
+t("backup restore roundtrip",()=>{const list=[C.processInvoice(base,[])];const back=C.restoreJSON(C.backupJSON(list));assert.equal(back.length,1);assert.equal(back[0].invoice_number,"INV-100");});
+t("restore invalid file rejected",()=>assert.throws(()=>C.restoreJSON('{"x":1}')));
+console.log("backup tests passed, total now",n);
