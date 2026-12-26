@@ -17,7 +17,7 @@
 a{color:var(--cyan)}header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
 .logo{font-size:28px;font-weight:900}.logo span{background:linear-gradient(90deg,var(--cyan),var(--mag));-webkit-background-clip:text;color:transparent}
 .badge{border:1px solid #35508f;border-radius:999px;padding:7px 14px;color:var(--muted);font-size:13px}
-.hero{padding:30px 5vw 10px;max-width:1200px;margin:auto}
+.hero{padding:56px 5vw 34px;max-width:1200px;margin:auto;text-align:left}.proof{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 8px}.proof span{border:1px solid #2b447e;background:rgba(11,21,51,.75);border-radius:999px;padding:10px 16px;font-weight:700}.strip{margin:22px 0 4px;padding:16px 20px;border:1px solid #23376e;border-radius:16px;background:linear-gradient(90deg,rgba(25,200,255,.14),rgba(233,63,216,.14));font-weight:700;line-height:1.7}.stickybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;gap:10px;justify-content:center;padding:12px;border:1px solid #35508f;border-radius:18px;background:rgba(5,11,36,.94);backdrop-filter:blur(8px)}.stickybar a{flex:1;max-width:340px;text-align:center;padding:15px 18px;border-radius:999px;font-weight:900;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--cyan),var(--mag))}.stickybar a:last-child{background:transparent;border:1px solid var(--cyan);color:var(--silver)}body{padding-bottom:92px}@media(max-width:640px){.hero{padding:34px 5vw 24px}.cta{display:block;text-align:center;margin:14px 0 0;font-size:18px}}
 h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:10px 0}
 h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--mag));-webkit-background-clip:text;color:transparent}
 .sub{color:var(--muted);font-size:18px;max-width:760px;line-height:1.6}
@@ -43,11 +43,11 @@ footer{padding:26px 5vw;color:var(--muted);border-top:1px solid #1d2c58}
 </head>
 <body>
 <header><div class="logo">CloseFast <span>AP</span></div><div class="badge">Early Access · AI 10X BUSINESS</div></header>
-<section class="hero">
+<section class="hero"><div class="badge" style="display:inline-block">By AI 10X Business</div>
 <h1>Duplicate invoice?<br><em>Caught before payment.</em></h1>
-<p class="sub">CloseFast AP validates vendor invoices, flags possible duplicates and missing fields, and routes every invoice to the right approver — finance manager under $5,000, controller at $5,000+. Try the live demo below, no sign-up.</p>
-<a class="cta" href="#demo">Try the live demo</a>
-<a class="cta ghost" href="https://wa.me/919569048004?text=CloseFast%20AP%20early%20access%20chahiye" target="_blank" rel="noopener">Join Early Access on WhatsApp</a>
+<p class="sub">CloseFast AP checks every vendor invoice, flags duplicates and missing fields, and routes approval to the right person — in your browser, no server, no sign-up. and routes every invoice to the right approver — finance manager under $5,000, controller at $5,000+. Try the live demo below, no sign-up.</p>
+<a class="cta" href="#demo">Try Free Demo</a>
+<a class="cta ghost" href="https://ansariverse6.gumroad.com/l/closefast-ap-pro" target="_blank" rel="noopener">Get Pro — $149</a><div class="proof"><span>39 automated tests</span><span>Data stays in your browser</span><span>License key emailed automatically</span></div><div class="strip">Duplicate detection · Validation · Approval routing · QuickBooks/Xero CSV · Backup/Restore</div>
 </section>
 <main id="demo">
 <div class="stats" id="stats"></div>
@@ -96,7 +96,7 @@ footer{padding:26px 5vw;color:var(--muted);border-top:1px solid #1d2c58}
 <details><summary>How do I join early access?</summary><p>Message us on WhatsApp with “CloseFast AP early access”. Founding pricing is confirmed with you before any payment — nothing is charged today.</p></details>
 </section>
 </main>
-<footer>CloseFast AP · Early Access · AI 10X BUSINESS · No server. No account. Your invoice data stays in your browser.</footer>
+<footer>AI 10X Business · <a href="https://ai10xbusiness.com" target="_blank" rel="noopener">ai10xbusiness.com</a> · CloseFast AP · Early Access · AI 10X BUSINESS · No server. No account. Your invoice data stays in your browser.</footer>
 <script src="app.js"></script>
 <script>
 const KEY="closefast-ap-invoices-v1";
@@ -188,5 +188,5 @@ $("sortBtn").onclick=()=>{list=CloseFast.sortByDueDate(list);save();render();};
 $("search").oninput=render;$("filter").onchange=render;
 planRender();render();
 </script>
-</body>
+<div class="stickybar"><a href="#demo">Try Free Demo</a><a href="https://ansariverse6.gumroad.com/l/closefast-ap-pro" target="_blank" rel="noopener">Get Pro $149</a></div></body>
 </html>
