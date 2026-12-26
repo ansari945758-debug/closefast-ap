@@ -47,14 +47,14 @@ CloseFast AP helps finance teams at growing companies capture, validate, approve
 Python-first. See `app.py` for the initial invoice workflow core (validation, duplicate detection and approval routing).
 
 ## Status
-Private MVP repository under the Give and Take Bazaar GitHub account. Niche selected with AppDaddy Niche Finder: AP / Invoice / Finance-Operations Automation.
+Public MVP repository under the Give and Take Bazaar GitHub account. Niche selected with AppDaddy Niche Finder: AP / Invoice / Finance-Operations Automation.
 
 
 ## Live demo, licensing, privacy and tests
 
 ### Live demo
 
-The browser tool is `index.html` + `app.js` in this repository root. GitHub Pages is not live for this private repository on the current plan (Settings > Pages says to upgrade or make the repository public), so there is no public live-demo URL yet. The repository has deliberately not been made public. Once Pages is enabled (public repository or a paid plan that allows Pages for private repositories), deploy from branch `main`, folder `/ (root)`.
+**Live demo: https://ansari945758-debug.github.io/closefast-ap/** — the browser tool (`index.html` + `app.js` in this repository root) is deployed with GitHub Pages from branch `main`, folder `/ (root)`.
 
 ### Demo vs Pro license
 
