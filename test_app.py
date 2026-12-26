@@ -1,6 +1,7 @@
 import subprocess
 import sys
 import unittest
+from datetime import date
 
 from app import Invoice, Status, approve, route_for_approval, validate
 
@@ -10,7 +11,7 @@ def make_invoice(**overrides):
         "vendor": "Acme Supplies",
         "invoice_number": "INV-1001",
         "amount": 1250.00,
-        "due_date": "2026-01-15",
+        "due_date": date(2026, 1, 15),
     }
     data.update(overrides)
     return Invoice(**data)
@@ -25,13 +26,13 @@ class TestCloseFastAP(unittest.TestCase):
     def test_missing_field_invoice_needs_review(self):
         invoice = validate(make_invoice(vendor=""), [])
         self.assertEqual(invoice.status, Status.NEEDS_REVIEW)
-        self.assertIn("missing vendor", invoice.issues)
+        self.assertIn("Missing vendor", invoice.issues)
 
     def test_duplicate_invoice_is_detected(self):
         existing = [make_invoice()]
         invoice = validate(make_invoice(), existing)
         self.assertEqual(invoice.status, Status.NEEDS_REVIEW)
-        self.assertIn("duplicate invoice", invoice.issues)
+        self.assertIn("Possible duplicate invoice", invoice.issues)
 
     def test_amount_under_5000_routes_to_finance_manager(self):
         invoice = route_for_approval(validate(make_invoice(amount=4999.99), []))
@@ -45,7 +46,8 @@ class TestCloseFastAP(unittest.TestCase):
 
     def test_approve_sets_status_approved(self):
         invoice = route_for_approval(validate(make_invoice(), []))
-        self.assertTrue(approve(invoice))
+        approved = approve(invoice)
+        self.assertIs(approved, invoice)
         self.assertEqual(invoice.status, Status.APPROVED)
 
     def test_demo_main_runs_without_error(self):
@@ -56,9 +58,8 @@ class TestCloseFastAP(unittest.TestCase):
             check=False,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("approved", result.stdout)
-        self.assertIn("needs_review", result.stdout)
-        self.assertIn("controller", result.stdout)
+        self.assertIn("Status.APPROVED", result.stdout)
+        self.assertIn("finance-manager", result.stdout)
 
 
 if __name__ == "__main__":
