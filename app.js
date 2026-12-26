@@ -12,13 +12,13 @@ function validate(inv, existing){
   if((existing||[]).some(e=>fingerprint(e)===fp)) issues.push("Possible duplicate invoice");
   return issues;
 }
-function routeForApproval(inv){return Number(inv.amount)>=APPROVAL_THRESHOLD?"controller":"finance-manager";}
-function processInvoice(inv, existing){
+function routeForApproval(inv,threshold){const t=Number(threshold)>0?Number(threshold):APPROVAL_THRESHOLD;return Number(inv.amount)>=t?"controller":"finance-manager";}
+function processInvoice(inv, existing, threshold){
   const issues=validate(inv, existing);
   const duplicate=issues.includes("Possible duplicate invoice");
   const status=issues.length?"needs_review":"pending_approval";
   return {...inv, amount:Number(inv.amount)||0, issues, duplicate, status,
-    approver: status==="pending_approval"?routeForApproval(inv):null,
+    approver: status==="pending_approval"?routeForApproval(inv,threshold):null,
     created_at: inv.created_at||new Date().toISOString()};
 }
 function approve(inv){ if(inv.status!=="pending_approval") throw new Error("Only pending_approval invoices can be approved"); return {...inv,status:"approved",approved_at:new Date().toISOString()}; }
@@ -122,3 +122,17 @@ Object.assign(api,{makeLicenseKey,validateLicenseKey,canAddInvoice,canExport,DEM
 function backupJSON(list){return JSON.stringify({tool:"CloseFast AP",version:1,exported_at:new Date().toISOString(),invoices:list},null,2);}
 function restoreJSON(text){const d=JSON.parse(text);if(!d||!Array.isArray(d.invoices))throw new Error("Invalid CloseFast AP backup file");return d.invoices;}
 Object.assign(api,{backupJSON,restoreJSON});
+
+/* v3 value additions */
+function sortByDueDate(list){return [...list].sort((a,b)=>String(a.due_date||"9999").localeCompare(String(b.due_date||"9999")));}
+function summaryByStatus(list){const s={};for(const i of list){s[i.status]=s[i.status]||{count:0,amount:0};s[i.status].count++;s[i.status].amount+=Number(i.amount)||0;}return s;}
+function formatMoney(amount,symbol){const n=Number(amount)||0;return (symbol||"$")+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function deleteInvoice(list,index){return list.filter((_,i)=>i!==index);}
+function editInvoice(list,index,changes,threshold){
+  const others=list.filter((_,i)=>i!==index);
+  const merged={...list[index],...changes};
+  const checked=processInvoice(merged,others,threshold);
+  const out=[...list]; out[index]={...checked,created_at:list[index].created_at||checked.created_at};
+  return out;
+}
+Object.assign(api,{sortByDueDate,summaryByStatus,formatMoney,deleteInvoice,editInvoice});

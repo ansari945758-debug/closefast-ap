@@ -34,3 +34,13 @@ console.log("license tests passed, total now",n);
 t("backup restore roundtrip",()=>{const list=[C.processInvoice(base,[])];const back=C.restoreJSON(C.backupJSON(list));assert.equal(back.length,1);assert.equal(back[0].invoice_number,"INV-100");});
 t("restore invalid file rejected",()=>assert.throws(()=>C.restoreJSON('{"x":1}')));
 console.log("backup tests passed, total now",n);
+
+t("custom threshold routing",()=>assert.equal(C.routeForApproval({amount:3000},2500),"controller"));
+t("default threshold still 5000",()=>assert.equal(C.routeForApproval({amount:3000}),"finance-manager"));
+t("sort by due date",()=>{const s=C.sortByDueDate([{due_date:"2026-02-01"},{due_date:"2026-01-01"}]);assert.equal(s[0].due_date,"2026-01-01");});
+t("summary by status",()=>{const s=C.summaryByStatus([{status:"approved",amount:100},{status:"approved",amount:50}]);assert.equal(s.approved.amount,150);});
+t("format money",()=>assert.equal(C.formatMoney(1234.5,"£"),"£1,234.50"));
+t("delete invoice",()=>assert.equal(C.deleteInvoice([1,2,3],1).length,2));
+t("edit invoice rechecks duplicate",()=>{const a=C.processInvoice(base,[]);const b=C.processInvoice({...base,invoice_number:"INV-200"},[a]);
+  const out=C.editInvoice([a,b],1,{invoice_number:"INV-100"});assert.equal(out[1].status,"needs_review");});
+console.log("v3 tests passed, total now",n);
