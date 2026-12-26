@@ -82,3 +82,6 @@ CI (`.github/workflows/ci.yml`) runs both on every push: Python 3.12 unit tests 
 
 New here? Read the step-by-step customer guide: [HOW-TO-USE.md](HOW-TO-USE.md) — how to load sample invoices, add/check invoices, spot duplicates, approve, export QuickBooks/Xero CSV (Pro), and back up/restore your data.
 
+
+**v3 features:** custom approval threshold, currency settings, sort by due date, print report, and delete invoice.
+
