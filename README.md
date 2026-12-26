@@ -77,3 +77,8 @@ node test_app_js.js
 ```
 
 CI (`.github/workflows/ci.yml`) runs both on every push: Python 3.12 unit tests and Node 20 JS tests.
+
+## How to Use guide
+
+New here? Read the step-by-step customer guide: [HOW-TO-USE.md](HOW-TO-USE.md) — how to load sample invoices, add/check invoices, spot duplicates, approve, export QuickBooks/Xero CSV (Pro), and back up/restore your data.
+
