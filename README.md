@@ -85,3 +85,8 @@ New here? Read the step-by-step customer guide: [HOW-TO-USE.md](HOW-TO-USE.md) â
 
 **v3 features:** custom approval threshold, currency settings, sort by due date, print report, and delete invoice.
 
+
+## Buy Pro
+
+**[Buy CloseFast AP Pro â€” $149 on Gumroad](https://ansariverse6.gumroad.com/l/closefast-ap-pro)**
+
