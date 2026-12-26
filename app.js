@@ -136,3 +136,10 @@ function editInvoice(list,index,changes,threshold){
   return out;
 }
 Object.assign(api,{sortByDueDate,summaryByStatus,formatMoney,deleteInvoice,editInvoice});
+
+/* v4 */
+function vendorTotals(list){const v={};for(const i of list){const k=i.vendor||"(missing)";v[k]=v[k]||{count:0,amount:0,approved:0};v[k].count++;v[k].amount+=Number(i.amount)||0;if(i.status==="approved")v[k].approved+=Number(i.amount)||0;}return Object.entries(v).map(([vendor,x])=>({vendor,...x})).sort((a,b)=>b.amount-a.amount);}
+function dueSoon(list,days,today){const t=today?new Date(today):new Date();const limit=new Date(t.getTime()+(days||7)*86400000);
+ return list.filter(i=>i.status==="pending_approval"&&i.due_date&&new Date(i.due_date)>=t&&new Date(i.due_date)<=limit);}
+function duplicateAmount(list){return list.filter(i=>(i.issues||[]).some(x=>/duplicate/i.test(x))).reduce((s,i)=>s+(Number(i.amount)||0),0);}
+Object.assign(api,{vendorTotals,dueSoon,duplicateAmount});

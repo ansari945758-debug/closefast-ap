@@ -44,3 +44,8 @@ t("delete invoice",()=>assert.equal(C.deleteInvoice([1,2,3],1).length,2));
 t("edit invoice rechecks duplicate",()=>{const a=C.processInvoice(base,[]);const b=C.processInvoice({...base,invoice_number:"INV-200"},[a]);
   const out=C.editInvoice([a,b],1,{invoice_number:"INV-100"});assert.equal(out[1].status,"needs_review");});
 console.log("v3 tests passed, total now",n);
+
+t("vendor totals sorted",()=>{const v=C.vendorTotals([{vendor:"A",amount:10,status:"approved"},{vendor:"B",amount:50,status:"pending_approval"}]);assert.equal(v[0].vendor,"B");});
+t("due soon 7 days",()=>{const l=[{status:"pending_approval",due_date:"2026-01-05"},{status:"pending_approval",due_date:"2026-02-01"}];assert.equal(C.dueSoon(l,7,"2026-01-01").length,1);});
+t("duplicate amount blocked",()=>assert.equal(C.duplicateAmount([{amount:100,issues:["Possible duplicate invoice"]},{amount:50,issues:[]}]),100));
+console.log("v4 tests passed, total now",n);
