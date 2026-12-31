@@ -9,7 +9,7 @@
 <meta property="og:description" content="Duplicate invoice? Caught before payment. Invoice validation, duplicate detection and approval routing for finance teams.">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CloseFast AP","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Accounts payable automation that validates vendor invoices, flags possible duplicates and routes approvals by amount.","offers":{"@type":"Offer","price":"249","priceCurrency":"USD","description":"Early access founding plan, per month, confirmed before payment"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CloseFast AP","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Accounts payable automation that validates vendor invoices, flags possible duplicates and routes approvals by amount.","offers":{"@type":"Offer","price": "149","priceCurrency":"USD","description":"Early access founding plan, per month, confirmed before payment"}}
 </script>
 <style>
 :root{--navy:#050b24;--panel:#0b1533;--cyan:#19c8ff;--blue:#2563ff;--mag:#e93fd8;--silver:#e8edf7;--muted:#9fb0d0;--green:#22e58a;--red:#ff5d7a;--amber:#ffb020}
@@ -39,13 +39,24 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input,.tools select{width:auto;flex:1;min-width:160px}
 .faq{margin-top:34px}.faq details{background:var(--panel);border:1px solid #23376e;border-radius:14px;padding:16px;margin:10px 0}.faq p{color:var(--muted);line-height:1.6}
 footer{padding:26px 5vw;color:var(--muted);border-top:1px solid #1d2c58}
+
+html,body{max-width:100%;overflow-x:hidden}
+img,video,textarea,input,select,button{max-width:100%}
+header{flex-wrap:wrap;gap:10px}
+.grid>*,.stats>*{min-width:0}
+.card{min-width:0;max-width:100%;overflow-wrap:break-word}
+.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.table-wrap table{min-width:560px}
+.tools input,.tools select{min-width:0;flex:1 1 140px}
+.tools .rowbtn{flex:0 1 auto}
+@media(max-width:640px){main,.hero,header,footer{padding-left:16px;padding-right:16px}.stats{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.card{padding:14px}.cta{max-width:100%}.stickybar a{min-width:0;padding:13px 8px;font-size:14px}h1{overflow-wrap:break-word}}
 </style>
 </head>
 <body>
 <header><div class="logo">CloseFast <span>AP</span></div><div class="badge">Early Access · AI 10X BUSINESS</div></header>
 <section class="hero"><div class="badge" style="display:inline-block">By AI 10X Business</div>
 <h1>Duplicate invoice?<br><em>Caught before payment.</em></h1>
-<p class="sub">CloseFast AP checks every vendor invoice, flags duplicates and missing fields, and routes approval to the right person — in your browser, no server, no sign-up. and routes every invoice to the right approver — finance manager under $5,000, controller at $5,000+. Try the live demo below, no sign-up.</p>
+<p class="sub">CloseFast AP checks every vendor invoice, flags duplicates and missing fields, and routes every invoice to the right approver — finance manager under $5,000, controller at $5,000+. It runs in your browser, with no server and no sign-up. Try the live demo below.</p>
 <a class="cta" href="#demo">Try Free Demo</a>
 <a class="cta ghost" href="https://ansariverse6.gumroad.com/l/closefast-ap-pro" target="_blank" rel="noopener">Get Pro — $149</a><div class="proof"><span>39 automated tests</span><span>Data stays in your browser</span><span>License key emailed automatically</span></div><div class="strip">Duplicate detection · Validation · Approval routing · QuickBooks/Xero CSV · Backup/Restore</div>
 </section>
@@ -84,7 +95,7 @@ footer{padding:26px 5vw;color:var(--muted);border-top:1px solid #1d2c58}
 <label class="rowbtn" style="cursor:pointer">Restore<input id="restoreFile" type="file" accept=".json" style="display:none"></label>
 <button class="rowbtn" id="sortBtn">Sort by due date</button><button class="rowbtn" id="printBtn" onclick="window.print()">Print report</button><button class="rowbtn" id="clearBtn">Clear all</button>
 </div>
-<div style="overflow-x:auto"><table><thead><tr><th>Vendor</th><th>Invoice</th><th>Amount</th><th>Due</th><th>Status</th><th>Approver / Issues</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table><tbody id="rows"></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Vendor</th><th>Invoice</th><th>Amount</th><th>Due</th><th>Status</th><th>Approver / Issues</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p id="empty" style="color:var(--muted)">No invoices yet. Add one or load samples.</p>
 </section>
 </div>
